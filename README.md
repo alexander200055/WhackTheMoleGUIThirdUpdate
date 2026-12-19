@@ -1,6 +1,6 @@
 ## ✨ What's New: Golden Mole Mechanic (`menu.py`)
 
-To make gameplay more dynamic, a rare **Golden Mole (`"G"`)** has been introduced alongside regular moles (`"T"`). Below is a line-by-line breakdown of how it works:
+To make gameplay more dynamic, a rare **Golden Mole** has been introduced alongside regular moles. Below is a line-by-line breakdown of how it works:
 
 ### 1. State Tracking with a Dictionary
 * **`buche_occupate = {}`**: Replaced the previous `set()` with a dictionary mapping active `(row, col)` coordinates to the mole type (`"normal"` or `"golden"`). This allows both background threads and click handlers to know which kind of mole occupies a hole.
@@ -14,8 +14,8 @@ To make gameplay more dynamic, a rare **Golden Mole (`"G"`)** has been introduce
   * **`else: time.sleep(random.uniform(0.9, 1.8))`**: Regular moles remain visible for **0.9 to 1.8 seconds**.
 
 ### 3. Visual Differentiation (`mostra_talpa`)
-* **`contenitore.after(0, lambda r=r, c=c, t=tipo_talpa: mostra_talpa(r, c, t))`**: Passes the mole type (`t`) safely to the Tkinter main thread.
-* **`if tipo_talpa == "golden":`**: Styles the button with a bright gold/amber background (`#fab387`) and `"G"` label, distinguishing it from regular moles (`"T"` on `#f9e2af`).
+* **`contenitore.after(0, lambda r=r, c=c, t=tipo_talpa: mostra_talpa(r, c, t))`**: Passes the mole type safely to the Tkinter main thread.
+* **`if tipo_talpa == "golden":`**: Styles the button with a bright gold/amber background (`#fab387`) and label, distinguishing it from regular moles (on `#f9e2af`).
 
 ### 4. Hit Detection (`buca_cliccata`)
-* **`tipo_talpa = buche_occupate.pop((riga, colonna))`**: Atomically removes the mole from `buche_occupate` upon a valid click and retrieves its type (`"golden"` vs `"normal"`) to award bonus points (`+5` vs `+1`).
+* **`tipo_talpa = buche_occupate.pop((riga, colonna))`**: Atomically removes the mole from `buche_occupate` upon a valid click and retrieves its type (`"golden"` vs `"normal"`)
